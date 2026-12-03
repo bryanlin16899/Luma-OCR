@@ -1,0 +1,108 @@
+{
+  "experiment_id": "exp01_yolo11n_640_v1",
+  "date": "2026-12-02",
+  "dataset": {
+    "name": "yolo_dataset_v1",
+    "batches": ["2026-12-02"],
+    "split_strategy": "stratified_group_by_video_id_80_20",
+    "video_overlap": 0,
+    "train": {
+      "videos": 40,
+      "images": 398,
+      "empty_negatives": 168,
+      "boxes_title_card": 265,
+      "boxes_burned_subtitle": 122
+    },
+    "val": {
+      "videos": 10,
+      "images": 100,
+      "empty_negatives": 33,
+      "boxes_title_card": 78,
+      "boxes_burned_subtitle": 34
+    }
+  },
+  "model": {
+    "architecture": "YOLO11n",
+    "base_weights": "yolo11n.pt",
+    "license": "AGPL-3.0 (Ultralytics)",
+    "parameters": 2597294,
+    "gflops": 6.4,
+    "imgsz": 640,
+    "pt_size_mb": 5.23,
+    "onnx_size_mb": 10.17,
+    "onnx_opset": 17
+  },
+  "training": {
+    "hardware": "Apple M2 Pro (16GB) MPS",
+    "framework": "Ultralytics 8.4.225 / PyTorch 2.15.0 / Python 3.12.8",
+    "max_epochs": 80,
+    "stopped_epoch": 49,
+    "best_epoch": 29,
+    "patience": 20,
+    "batch_size": 16,
+    "augmentations": {
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "degrees": 5.0,
+      "mosaic": 0.8,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.3
+    }
+  },
+  "validation_metrics": {
+    "all": {
+      "precision": 0.615,
+      "recall": 0.649,
+      "mAP50": 0.6313,
+      "mAP50_95": 0.3472
+    },
+    "title_card": {
+      "images": 51,
+      "instances": 78,
+      "precision": 0.544,
+      "recall": 0.659,
+      "mAP50": 0.568,
+      "mAP50_95": 0.335
+    },
+    "burned_subtitle": {
+      "images": 34,
+      "instances": 34,
+      "precision": 0.685,
+      "recall": 0.640,
+      "mAP50": 0.694,
+      "mAP50_95": 0.360
+    }
+  },
+  "inference_speed_ms": {
+    "mps_pytorch_val": 3.7,
+    "cpu_onnxruntime_full_pipeline": 43.7
+  },
+  "onnx_vs_gemini_comparison_val": {
+    "iou_threshold": 0.45,
+    "conf_0_30": {
+      "perfect_images": 41,
+      "total_images": 100,
+      "exact_matches": 79,
+      "class_mismatches": 7,
+      "missed_gt": 26,
+      "extra_fp": 66
+    },
+    "conf_0_40": {
+      "perfect_images": 43,
+      "total_images": 100,
+      "exact_matches": 68,
+      "class_mismatches": 5,
+      "missed_gt": 39,
+      "extra_fp": 43
+    },
+    "conf_0_50": {
+      "perfect_images": 44,
+      "total_images": 100,
+      "exact_matches": 60,
+      "class_mismatches": 2,
+      "missed_gt": 50,
+      "extra_fp": 27
+    }
+  }
+}

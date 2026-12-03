@@ -1,0 +1,30 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/
+*.local
+.env
+.env.*
+
+# Raw datasets, video clips, frames, & build archives (keep local / release separately)
+batches/
+exports/
+runs/
+
+# Training logs & raw video-frame validation collages (keep local; track metrics & curves only)
+*.log
+experiments/*/charts/val_batch*.jpg
+
+# Binary model weights (publish via GitHub Releases / Hugging Face instead of Git history)
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.zip

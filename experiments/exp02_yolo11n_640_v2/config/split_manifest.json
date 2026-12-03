@@ -1,0 +1,195 @@
+{
+  "dataset_name": "yolo_dataset_v2",
+  "batches": [
+    "2026-12-02",
+    "2026-12-02_r2",
+    "2026-12-02_synth"
+  ],
+  "classes": [
+    "title_card",
+    "burned_subtitle"
+  ],
+  "split": {
+    "seed": 42,
+    "val_ratio": 0.2,
+    "train_real_video_count": 80,
+    "val_real_video_count": 20,
+    "train_synth_image_count": 600,
+    "overlap_video_count": 0,
+    "per_category_videos": {
+      "en_explainer_slides": {
+        "train": [
+          "4PcpGxihPac",
+          "6XhJLybdGEw",
+          "6sf56ENE3a0",
+          "A_zwj_CNm7E",
+          "FxAom29OEKE",
+          "IJWwfMyPu1c",
+          "L9TfZdODuFQ",
+          "MQDiAuakiGU",
+          "PJiAReV8FzA",
+          "TfGP15IKseI",
+          "UhNOlb4yXXw",
+          "Y5nq7XM5uCI",
+          "g2wpg9arGWY",
+          "i53Gi_K3o7I",
+          "i7twT3x5yv8",
+          "mukhzo9OIL8"
+        ],
+        "val": [
+          "DM0qK-ag0oU",
+          "FS_M3s2BL8M",
+          "e2Fykz51Nxg",
+          "x5gq7aiFd3Y"
+        ]
+      },
+      "jp_howto_sports": {
+        "train": [
+          "0bjuQPp_OHo",
+          "1-FaKozEEzA",
+          "58zSX5BdDm0",
+          "5YlksntJ0UA",
+          "BgxrqNmdxco",
+          "CMj1mYBsPsE",
+          "Fog3Rs71U60",
+          "URwU5Ba3CE4",
+          "WFYVQtFukGg",
+          "ZG2TqgOPwf4",
+          "_sLMFRYs4qU",
+          "mc74iwYt-48",
+          "urQYHIhjteo",
+          "xBDiAuuklCw",
+          "xxedbOFos8U",
+          "zfWrv1fDaIo"
+        ],
+        "val": [
+          "5EDI-I5CAN0",
+          "LlmsnNVNJnA",
+          "Z9j3I7lclIE",
+          "gtTIi2ate9Y"
+        ]
+      },
+      "jp_variety_vlog": {
+        "train": [
+          "4Db0lklkPHc",
+          "CRYk2V9H4RU",
+          "Gy4M9Rpx584",
+          "IWFLRU2PQwM",
+          "WSZzaxy5RSU",
+          "WiCIJ6j2yZU",
+          "XukuoGMxwSg",
+          "aaMYQbf7Z_g",
+          "j-r5pRo77Fc",
+          "qKdNFsk2Lvk",
+          "rAqpFdqouAI",
+          "tkIjg1Jc4PM",
+          "wAu-1dGMut8",
+          "wSHiv0SKmRo",
+          "xrfYztPwkY8",
+          "xtL3xMSyxOk"
+        ],
+        "val": [
+          "3QFAZQRLUkk",
+          "BaD_2dC1Gzo",
+          "YYW216Fxkcc",
+          "yagwjXKMsoo"
+        ]
+      },
+      "kr_vlog_food": {
+        "train": [
+          "26Ne7zI0GQA",
+          "5JFczNjiaks",
+          "6xa-VNe9q1w",
+          "821Sg_onPC0",
+          "9hpHaqGQzK0",
+          "C7iG9jaKpXM",
+          "GPkrrapmtpQ",
+          "NmWDvK5zvIg",
+          "STx99Qjhb6A",
+          "VvYdaWiw3IE",
+          "WFy6o--cocI",
+          "fe53JIrNNj4",
+          "kpO62sE6YPI",
+          "rDz0l6JoRkg",
+          "sD-LZjQC6hA",
+          "sa0mN3K7BIM"
+        ],
+        "val": [
+          "1eY3DGJdQCw",
+          "Nj4vypwcSKk",
+          "OiFWoIYhSLY",
+          "axnFCUb06Qc"
+        ]
+      },
+      "shorts_vertical": {
+        "train": [
+          "4SYqbkV_qQo",
+          "4_X1rhOq6BU",
+          "78PXcT5k7Nw",
+          "FAlXA_iyba0",
+          "MBaDK0TlOAU",
+          "TziWcJbuU-Y",
+          "YgsopxQ-alw",
+          "_m44fnUWx9E",
+          "aGUp5BYzWF4",
+          "e9eDPz3MMwM",
+          "jVcy1eynHTY",
+          "kgZGvkxp2as",
+          "td-lO-Qml_A",
+          "wI45NOvdtTw",
+          "xBjhusDm5BY",
+          "zdWw52k1BQM"
+        ],
+        "val": [
+          "bJqknb8-xJM",
+          "eq5qT78DdJw",
+          "g4p7_39cdLI",
+          "gQOseS47P3o"
+        ]
+      }
+    }
+  },
+  "stats": {
+    "train": {
+      "images": 1400,
+      "videos": 680,
+      "empty_negative_images": 264,
+      "boxes_by_class": {
+        "title_card": 1092,
+        "burned_subtitle": 711
+      },
+      "images_with_class": {
+        "title_card": 740,
+        "burned_subtitle": 690
+      },
+      "images_by_category": {
+        "en_explainer_slides": 160,
+        "jp_howto_sports": 160,
+        "jp_variety_vlog": 160,
+        "kr_vlog_food": 160,
+        "shorts_vertical": 160,
+        "synth_cards": 600
+      }
+    },
+    "val": {
+      "images": 198,
+      "videos": 20,
+      "empty_negative_images": 77,
+      "boxes_by_class": {
+        "title_card": 173,
+        "burned_subtitle": 55
+      },
+      "images_with_class": {
+        "title_card": 86,
+        "burned_subtitle": 54
+      },
+      "images_by_category": {
+        "en_explainer_slides": 40,
+        "jp_howto_sports": 40,
+        "jp_variety_vlog": 40,
+        "kr_vlog_food": 40,
+        "shorts_vertical": 38
+      }
+    }
+  }
+}

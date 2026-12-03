@@ -1,0 +1,80 @@
+{
+  "experiment_id": "exp02_yolo11n_640_v2",
+  "date": "2026-12-03",
+  "dataset": {
+    "name": "yolo_dataset_v2",
+    "batches": ["2026-12-02", "2026-12-02_r2", "2026-12-02_synth"],
+    "split_strategy": "stratified_group_by_video_id_80_20_real_only_val",
+    "video_overlap": 0,
+    "train": {
+      "real_videos": 80,
+      "synth_images": 600,
+      "images": 1400,
+      "empty_negatives": 264,
+      "boxes_title_card": 1092,
+      "boxes_burned_subtitle": 711
+    },
+    "val": {
+      "real_videos": 20,
+      "images": 198,
+      "empty_negatives": 77,
+      "boxes_title_card": 173,
+      "boxes_burned_subtitle": 55
+    }
+  },
+  "model": {
+    "architecture": "YOLO11n",
+    "base_weights": "yolo11n.pt",
+    "license": "AGPL-3.0 (Ultralytics)",
+    "parameters": 2597294,
+    "gflops": 6.4,
+    "imgsz": 640,
+    "pt_size_mb": 5.23,
+    "onnx_size_mb": 10.17,
+    "onnx_opset": 17
+  },
+  "training": {
+    "hardware": "Apple M2 Pro (16GB) MPS",
+    "framework": "Ultralytics 8.4.225 / PyTorch 2.15.0 / Python 3.12.8",
+    "max_epochs": 80,
+    "stopped_epoch": 50,
+    "best_epoch": 30,
+    "patience": 20,
+    "batch_size": 16
+  },
+  "validation_metrics_v2_benchmark": {
+    "all": {
+      "precision": 0.530,
+      "recall": 0.546,
+      "mAP50": 0.5316,
+      "mAP50_95": 0.3337
+    },
+    "title_card": {
+      "images": 86,
+      "instances": 173,
+      "precision": 0.555,
+      "recall": 0.474,
+      "mAP50": 0.476,
+      "mAP50_95": 0.290
+    },
+    "burned_subtitle": {
+      "images": 54,
+      "instances": 55,
+      "precision": 0.505,
+      "recall": 0.618,
+      "mAP50": 0.587,
+      "mAP50_95": 0.378
+    }
+  },
+  "apples_to_apples_vs_exp01_on_v2_val": {
+    "exp01_mAP50": 0.4154,
+    "exp02_mAP50": 0.5316,
+    "delta_mAP50": 0.1162,
+    "exp01_mAP50_95": 0.2125,
+    "exp02_mAP50_95": 0.3337,
+    "delta_mAP50_95": 0.1212,
+    "exp01_burned_subtitle_AP50": 0.367,
+    "exp02_burned_subtitle_AP50": 0.587,
+    "delta_burned_subtitle_AP50": 0.220
+  }
+}

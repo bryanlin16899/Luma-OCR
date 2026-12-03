@@ -1,0 +1,141 @@
+{
+  "dataset_name": "yolo_dataset_v1",
+  "batches": [
+    "2026-12-02"
+  ],
+  "classes": [
+    "title_card",
+    "burned_subtitle"
+  ],
+  "split": {
+    "seed": 42,
+    "val_ratio": 0.2,
+    "train_video_count": 40,
+    "val_video_count": 10,
+    "overlap_video_count": 0,
+    "per_category_videos": {
+      "en_explainer_slides": {
+        "train": [
+          "6XhJLybdGEw",
+          "A_zwj_CNm7E",
+          "FS_M3s2BL8M",
+          "IJWwfMyPu1c",
+          "L9TfZdODuFQ",
+          "MQDiAuakiGU",
+          "i53Gi_K3o7I",
+          "i7twT3x5yv8"
+        ],
+        "val": [
+          "FxAom29OEKE",
+          "Y5nq7XM5uCI"
+        ]
+      },
+      "jp_howto_sports": {
+        "train": [
+          "1-FaKozEEzA",
+          "58zSX5BdDm0",
+          "BgxrqNmdxco",
+          "URwU5Ba3CE4",
+          "_sLMFRYs4qU",
+          "urQYHIhjteo",
+          "xBDiAuuklCw",
+          "xxedbOFos8U"
+        ],
+        "val": [
+          "Fog3Rs71U60",
+          "Z9j3I7lclIE"
+        ]
+      },
+      "jp_variety_vlog": {
+        "train": [
+          "4Db0lklkPHc",
+          "BaD_2dC1Gzo",
+          "CRYk2V9H4RU",
+          "WSZzaxy5RSU",
+          "XukuoGMxwSg",
+          "j-r5pRo77Fc",
+          "xrfYztPwkY8",
+          "yagwjXKMsoo"
+        ],
+        "val": [
+          "aaMYQbf7Z_g",
+          "wAu-1dGMut8"
+        ]
+      },
+      "kr_vlog_food": {
+        "train": [
+          "5JFczNjiaks",
+          "821Sg_onPC0",
+          "C7iG9jaKpXM",
+          "GPkrrapmtpQ",
+          "NmWDvK5zvIg",
+          "OiFWoIYhSLY",
+          "VvYdaWiw3IE",
+          "sa0mN3K7BIM"
+        ],
+        "val": [
+          "WFy6o--cocI",
+          "kpO62sE6YPI"
+        ]
+      },
+      "shorts_vertical": {
+        "train": [
+          "4SYqbkV_qQo",
+          "FAlXA_iyba0",
+          "TziWcJbuU-Y",
+          "bJqknb8-xJM",
+          "eq5qT78DdJw",
+          "g4p7_39cdLI",
+          "jVcy1eynHTY",
+          "kgZGvkxp2as"
+        ],
+        "val": [
+          "gQOseS47P3o",
+          "zdWw52k1BQM"
+        ]
+      }
+    }
+  },
+  "stats": {
+    "train": {
+      "images": 398,
+      "videos": 40,
+      "empty_negative_images": 168,
+      "boxes_by_class": {
+        "title_card": 265,
+        "burned_subtitle": 122
+      },
+      "images_with_class": {
+        "title_card": 142,
+        "burned_subtitle": 111
+      },
+      "images_by_category": {
+        "en_explainer_slides": 80,
+        "jp_howto_sports": 80,
+        "jp_variety_vlog": 80,
+        "kr_vlog_food": 80,
+        "shorts_vertical": 78
+      }
+    },
+    "val": {
+      "images": 100,
+      "videos": 10,
+      "empty_negative_images": 33,
+      "boxes_by_class": {
+        "title_card": 78,
+        "burned_subtitle": 34
+      },
+      "images_with_class": {
+        "title_card": 51,
+        "burned_subtitle": 34
+      },
+      "images_by_category": {
+        "en_explainer_slides": 20,
+        "jp_howto_sports": 20,
+        "jp_variety_vlog": 20,
+        "kr_vlog_food": 20,
+        "shorts_vertical": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Core training, ONNX export, & CPU/MPS inference
+ultralytics>=8.3.0
+onnx>=1.16.0
+onnxslim>=0.1.50
+onnxruntime>=1.19.0
+pillow>=10.0.0
+numpy>=1.26.0
