@@ -14,6 +14,32 @@
 
 ---
 
+## 實測效果預覽（Live ONNX 推論）
+
+為確保公開儲存庫 **100% 無第三方影片版權與肖像疑慮**，以下示範以原創無版權實景底圖疊加擬真日／韓／英字卡與硬字幕，並由 **`exp01` / `exp02` ONNX 模型現場實測推論**輸出（推論門檻 `conf >= 0.35`，與 `serve_onnx.py` 預設一致；**青色框** = `title_card`，**橘色框** = `burned_subtitle`）：
+
+| 韓語手沖咖啡教學：同時區分步驟字卡與硬字幕 | 日語京都旅遊 Vlog：地點章節卡 vs. 底部硬字幕 |
+| :---: | :---: |
+| ![韓語手沖教學同時區分 title_card 與 burned_subtitle](./assets/samples/01_kr_dual_class.jpg) | ![日語旅遊 Vlog 同時區分 title_card 與 burned_subtitle](./assets/samples/02_jp_travel_dual_class.jpg) |
+| 精準切分右上韓文步驟卡（`0.88`）與底部口語硬字幕（`0.74`），平均 IoU **0.93**。 | 同時定位左上「京都・祇園」章節卡（`0.80`）與底部日語硬字幕（`0.68`），平均 IoU **0.92**。 |
+
+| 英文解說影片：左下角章節標題卡 | 高難度無字負樣本：白板與便利貼零誤報 |
+| :---: | :---: |
+| ![英文解說標題卡偵測](./assets/samples/03_en_explainer_title_card.jpg) | ![無字負樣本零誤報](./assets/samples/04_clean_negative_zero_fp.jpg) |
+| 即使位在畫面左下角，仍正確辨識為 `title_card`（`0.68`，IoU **0.87**），不與底部字幕混淆。 | 畫面佈滿玻璃白板流程圖（`Q3 GAINS`）與便利貼手寫字，仍維持 **0 誤報（Zero FP）**。 |
+
+### `exp01` vs. `exp02` 進步對照
+
+![exp01 vs exp02 韓語料理 Vlog 硬字幕語意修正對照](./assets/samples/05_compare_exp01_vs_exp02_semantics.jpg)
+- **韓語硬字幕語意修正（`burned_subtitle` AP50 +60%）**：`exp01` 將底部韓語口語字幕誤判為 `title_card`（`0.56`），無法與右上花字區隔；`exp02` 準確分離右上花字 `title_card`（`0.88`）與底部硬字幕 `burned_subtitle`（`0.68`），平均 IoU **0.97**。
+
+![exp01 vs exp02 日語室內 Vlog 硬字幕四邊貼合度對照](./assets/samples/06_compare_exp01_vs_exp02_bbox.jpg)
+- **四邊貼合度大幅收緊（`mAP@50-95` +57%）＋ 浮水印免疫**：加入零誤差合成字卡後，`exp02` 緊貼日語字形上下緣（IoU **`0.56 → 0.96`**），且穩定忽略右上角 `LUMA TV` 頻道浮水印。
+
+> 以上預覽圖由 [`scripts/render_readme_samples.py`](./scripts/render_readme_samples.py) 載入原創底圖與 ONNX 模型即時推論產生，可直接重現。
+
+---
+
 ## 實驗排行榜
 
 統一以 `yolo_dataset_v2` 的 **20 個未見頻道（198 張純真實影格）** 為驗證基準：
@@ -42,7 +68,9 @@ Luma-OCR/
 │   ├── run_train_local.sh        # 一鍵建立 venv 並啟動本機 MPS 訓練
 │   ├── compare_yolo_vs_gemini.py # 模型與預標註結果對照
 │   ├── build_exp02_compare.py    # 跨實驗 Val 3-way 對照資料產生器
+│   ├── render_readme_samples.py  # 無版權原創底圖＋Live ONNX 實測預覽繪製腳本
 │   └── serve_onnx.py             # 本機 HTTP ONNX 推論服務（直接對接 Kuro）
+├── assets/samples/               # README 無版權實測預覽、對照圖與原創底圖
 ├── experiments/                  # 歷次實驗設定、切分清單、評估指標、圖表與報告
 ├── batches/                      # (gitignored) 原始影片片段、抽幀與標註批次
 ├── exports/                      # (gitignored) 匯出資料集與模型權重
