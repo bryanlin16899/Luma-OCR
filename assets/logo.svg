@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- App icon rounded background -->
+  <rect x="2.5" y="2.5" width="1019" height="1019" rx="226" ry="226" fill="#12151C" stroke="#F1F2EC" stroke-opacity="0.08" stroke-width="5"/>
+
+  <!-- Bold geometric L block -->
+  <path d="M 222 222 H 368 V 656 H 802 V 802 H 222 Z" fill="#F1F2EC"/>
+
+  <!-- Electric cyan optical lens arc -->
+  <path d="M 406 222 H 524.66 A 306.5 306.5 0 0 1 801.53 512 H 652.86 A 145.5 145.5 0 0 0 406 410.85 Z" fill="#03C4E7"/>
+
+  <!-- Optical focus pupil -->
+  <circle cx="556" cy="465.5" r="45.8" fill="#F1F2EC"/>
+
+  <!-- Vermilion-orange scan bar -->
+  <rect x="406" y="544" width="396" height="79" fill="#FE6432"/>
+</svg>

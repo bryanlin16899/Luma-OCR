@@ -1,4 +1,8 @@
-# Luma-OCR
+<p align="center">
+  <img src="./assets/logo.svg" alt="Luma-OCR Logo" width="128" />
+</p>
+
+<h1 align="center">Luma-OCR</h1>
 
 > 專為影片畫面文字打造的**輕量級邊緣偵測模型與資料訓練管線**——毫秒級區分影片內的**剪輯字卡／花字（`title_card`）**與**內嵌硬字幕（`burned_subtitle`）**，為 [Kuro](https://github.com/bryanlin16899/Kuro) 等影片翻譯播放器提供低成本、高精準的 Stage-1 畫面文字定位。
 
@@ -70,7 +74,10 @@ Luma-OCR/
 │   ├── build_exp02_compare.py    # 跨實驗 Val 3-way 對照資料產生器
 │   ├── render_readme_samples.py  # 無版權原創底圖＋Live ONNX 實測預覽繪製腳本
 │   └── serve_onnx.py             # 本機 HTTP ONNX 推論服務（直接對接 Kuro）
-├── assets/samples/               # README 無版權實測預覽、對照圖與原創底圖
+├── assets/
+│   ├── logo.svg                  # Luma-OCR 專案幾何向量 Logo（Dark Mode）
+│   ├── logo.png                  # Luma-OCR 1024×1024 App Icon 規格點陣圖
+│   └── samples/                  # README 無版權實測預覽、對照圖與原創底圖
 ├── experiments/                  # 歷次實驗設定、切分清單、評估指標、圖表與報告
 ├── batches/                      # (gitignored) 原始影片片段、抽幀與標註批次
 ├── exports/                      # (gitignored) 匯出資料集與模型權重
